@@ -39,7 +39,7 @@ jobs:
       JOBIDPATHS: ${{ matrix.jobidpaths }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d  # v5.2.4
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78  # v5.3.0
         with:
           # uv for IT 6/7 (pyarrow); everything else the tests need is on the runner.
           install_args: pipx:uv
@@ -47,7 +47,7 @@ jobs:
       # Static binary: the Rocky Linux node images may have an older glibc than the runner.
       - run: mise run build:musl
       - run: mise run it:cluster
-      - uses: GSI-HPC/sind-action@d91e0e13e9c63bcce0b83ce7d61674954d7ae2d7  # v2.2.0
+      - uses: GSI-HPC/sind-action@5557d96aca7d36daa1b3d6e35f80e65dc80fba6e  # v2.3.0
         with:
           version: v0.15.0
           wait: 10m
